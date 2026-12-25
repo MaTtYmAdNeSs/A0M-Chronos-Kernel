@@ -171,9 +171,9 @@ and paid as follows:
 12.3 **Run-by approval.** The identification of the licensor, contractor, editor,
 and publisher for any deployment, and the final revenue arrangement, must be
 **run by the copyright owner** — the party licensing under the ©️ of A0M Captivate
-Systems ("© Buddy", the owner's sign-off) — and receive his written approval
-before any money changes hands. An arrangement not run by and approved by the
-owner is void.
+Systems ("© Matthew Joshua Gallegos", the owner's sign-off) — and receive the
+owner's written approval before any money changes hands. An arrangement not run
+by and approved by the owner is void.
 
 12.4 **Payment terms.** Each share is due within 30 days of the Copying Party's
 receipt of the corresponding revenue. Payment records are retained for three

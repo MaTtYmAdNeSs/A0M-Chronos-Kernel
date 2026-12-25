@@ -10,7 +10,7 @@ The A0M ecosystem grew out of GNU/Linux, Termux, and AOSP. The A0M Public Licens
 | `infra/` (Terraform/HCL) | A0M-PL §3.3 | **MPL-2.0** | Matches the Terraform Google provider licensing |
 | All trees — copyright enforcement | A0M-PL §5–§6 | — | Full terms of United States copyright law apply (owner's country of origin): no plagiarism, no duplication without consent (17 U.S.C. §106, §501–506, 18 U.S.C. §2319, DMCA §1201–1205) |
 | Commercial/carrier deployments | A0M-PL §4 | **Enterprise MSLA** (full text: `docs/legal/Enterprise_Master_Services_and_License_Agreement.md`; PDF in the release package) | Mandatory, integral part of A0M-PL — governs every commercial deployment |
-| Commercial copying revenue | A0M-PL §12 / MSLA §7.3 | — | Equal-split royalty: Copyright Owner / Licensor / Contractor / Editor / Publisher, 20% each, run by and approved by the copyright owner ("© Buddy" sign-off) |
+| Commercial copying revenue | A0M-PL §12 / MSLA §7.3 | — | Equal-split royalty: Copyright Owner / Licensor / Contractor / Editor / Publisher, 20% each, run by and approved by the copyright owner ("© Matthew Joshua Gallegos" sign-off) |
 
 ## Compatibility map of dependencies
 

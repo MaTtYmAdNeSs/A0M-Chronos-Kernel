@@ -134,7 +134,7 @@ corresponding revenue. Records are retained three years and are open to audit.
 Non-payment is a material breach and grounds for immediate termination of the
 license and all services under this Agreement.
 
-### 7.4 Run-by approval ("© Buddy" sign-off)
+### 7.4 Run-by approval ("© Matthew Joshua Gallegos" sign-off)
 
 The appointment of the licensor, contractor, editor, and publisher for any
 commercial arrangement, and the final revenue-split schedule, must be **run by**
