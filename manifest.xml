@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AOSP-style repo manifest for A0M-Chronos-Kernel.
+  Usage:  repo init -u https://github.com/MaTtYmAdNeSs/A0M-Chronos-Kernel.git -m manifest.xml
+          repo sync
+  (Legacy-enterprise-a0ml is private; repo sync needs credentials for that remote.)
+-->
+<manifest>
+  <remote name="a0m"
+          fetch="https://github.com/MaTtYmAdNeSs"
+          review="https://github.com/MaTtYmAdNeSs/A0M-Chronos-Kernel" />
+
+  <default revision="main"
+           remote="a0m"
+           sync-j="4" />
+
+  <!-- The unified kernel tree itself -->
+  <project name="A0M-Chronos-Kernel"
+           path="kernel"
+           groups="a0m,kernel" />
+
+  <!-- Origin repository (chronnosai_a0m package, drender build system, TV gaming notebook) -->
+  <project name="matthewjoshuagallegos30"
+           path="vendor/matthewjoshuagallegos30"
+           revision="main"
+           groups="a0m,vendor" />
+
+  <!-- Private enterprise compliance repo (compliance report target of __main__.py:
+       google_chronos_cloud_database.legacy_enterprise_a0m_compliance_report) -->
+  <project name="Legacy-enterprise-a0ml"
+           path="vendor/legacy-enterprise-a0ml"
+           revision="main"
+           groups="a0m,private" />
+
+  <!-- Optional AOSP reference tree (very large, enable only if needed):
+  <remote name="aosp" fetch="https://android.googlesource.com" />
+  <project name="platform/frameworks/base" path="aosp/frameworks/base" remote="aosp" revision="main" clone-depth="1" />
+  -->
+</manifest>

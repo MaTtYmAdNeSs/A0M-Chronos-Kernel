@@ -1,0 +1,35 @@
+# --- secrets / env (never commit the real values) ---
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+staging/
+
+# --- binaries kept out of git; shipped only in the release zip ---
+assets/binaries/
+*.apk
+*.db
+*.pdf
+!docs/legal/.gitkeep
+
+# --- vendored clone (pinned via manifest.xml instead) ---
+vendor/
+
+# --- build outputs ---
+app/.gradle/
+app/build/
+app/local.properties
+app/.idea/
+app/*.iml
+__pycache__/
+*.pyc
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+nohup.out
+pipeline_boot.log
+pipeline_errors.log
+chronos_settlement_stream.log
