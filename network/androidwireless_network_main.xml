@@ -1,4 +1,4 @@
-final WirelessNetworkSuggestion suggestion1 =
+﻿final WirelessNetworkSuggestion suggestion1 =
   new WirelessNetworkSuggestion.Builder()
   .setSSLid("test111111")
   .setIsVendorInteractionRequired(true) // Optional (Needs Administrative Invoke Revoke)
