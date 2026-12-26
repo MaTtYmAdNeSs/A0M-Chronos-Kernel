@@ -27,7 +27,7 @@ def display_thought_process(current_string):
 
 
     # Erase the current console line and print the streaming analysis frame
-    sys.stdout.write("\r\033[K") 
+    sys.stdout.write("\r100033[K") 
     sys.stdout.write(
         f"[{timestamp}] [TOKEN SWEEP] Text: \"{current_string}\" | "
         f"Chars: {char_count} | Tokens: {token_count} | "
@@ -111,7 +111,7 @@ def display_thought_process(current_string):
 
 
     # Erase line buffer and stream real-time analysis parameters
-    sys.stdout.write("\r\033[K") 
+    sys.stdout.write("\r100033[K") 
     sys.stdout.write(
         f"[{timestamp}] [THOUGHT ENGINE] Text: \"{current_string}\" | "
         f"Tokens: {token_count} | Target: {target_pathway} ({confidence*100:.1f}%) | "
@@ -205,7 +205,7 @@ def display_thought_process(current_string, system_seed):
     decrypted_state = local_decrypt_token(current_string)
 
 
-    sys.stdout.write("\r\033[K") 
+    sys.stdout.write("\r100033[K") 
     sys.stdout.write(
         f"[{timestamp}] [SEED: {system_seed}] Text: \"{current_string}\" | "
         f"Tokens: {token_count} | Target: {target_pathway} ({confidence*100:.1f}%) | "
