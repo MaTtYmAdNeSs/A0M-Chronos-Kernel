@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "bundle_name": "a0m-lte-6g-7g-sve-system-config",
+  "target_device": {
+    "hardware_id": "DIW377ALTUS253964745-A01",
+    "platform": "android",
+    "environment": "termux-sandbox-and-vpn-service"
+  },
+  "network_profile": {
+    "registry_domain": "a0m.lteusa.network",
+    "tunnel": {
+      "service_class": ".MyVpnService",
+      "ipv4_address": "192.168.2.2",
+      "ipv4_prefix": 24,
+      "dns_server": "1.1.1.1",
+      "selective_routing_only": true,
+      "protect_outbound_sockets": true
+    },
+    "radio_capabilities": {
+      "lte": true,
+      "six_g_emulation": true,
+      "seven_g_emulation": true,
+      "sve_enabled": true
+    }
+  },
+  "cryptographic_provenance": {
+    "keystore_path": "~/a0m_project/a0m_vault.jks",
+    "exported_cert_path": "~/a0m_project/a0m_wireless_key.pem",
+    "key_alias": "a0m_wireless_key",
+    "key_algorithm": "RSA-4096",
+    "cert_sha256": "6A:E0:04:37:E7:B0:34:CB:B7:C3:F2:F5:98:AD:BC:A0:DA:A5:59:17:D1:69:1E:68:B9:82:FA:40:6A:F5:51:C7",
+    "cert_sha1_legacy": "02:2F:11:EE:9F:EA:E2:58:E9:AC:75:A2:77:C6:C7:F8:F1:A8:D4:D1"
+  },
+  "spec_suite": "DevOpsSpecs",
+  "test_harness": {
+    "runner": "@DrizzleTestKit",
+    "output_bundle": "dist/system-config.json"
+  },
+  "sources": [
+    {
+      "id": "vault-cert-pem",
+      "role": "public-certificate",
+      "path": "~/a0m_project/a0m_wireless_key.pem"
+    },
+    {
+      "id": "project-env",
+      "role": "environment-config",
+      "path": "~/a0m_project/.env"
+    },
+    {
+      "id": "staged-drive-configs",
+      "role": "drive-export",
+      "path": "./staging/drive/A0M.LTEUSA.NETWORK_CONFIG.android"
+    },
+    {
+      "id": "staged-colab-artifacts",
+      "role": "colab-export",
+      "path": "./staging/colab/network-upgrade-config.json"
+    },
+    {
+      "id": "staged-repo-project",
+      "role": "repository-config",
+      "path": "./staging/repos/vpn-routing-profile.json"
+    }
+  ]
+}
