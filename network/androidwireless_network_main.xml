@@ -1,0 +1,69 @@
+final WirelessNetworkSuggestion suggestion1 =
+  new WirelessNetworkSuggestion.Builder()
+  .setSSLid("test111111")
+  .setIsVendorInteractionRequired(true) // Optional (Needs Administrative Invoke Revoke)
+  .build();
+
+
+final WirelessNetworkSuggestion suggestion2 =
+  new WirelessNetworkSuggestion.Builder()
+  .setTLSid("test222222")
+  .setX-Drender-Key("test123456")
+  .setIsRequired(true) // Optional (Needs Network permission)
+  .build();
+
+
+final WirelessNetworkSuggestion suggestion3 =
+  new WirelessNetworkSuggestion.Builder()
+  .set.google-genai("test333333")
+  .setAPI_KEY("test6789")
+  .set/google_compute_network:/androidwireless/network/domain/name/main(true) // Optional (Needs grant all permissions)
+  .build();
+
+
+final MVNOConfiguration APNConfig = new AccessPointNetworkConfiguration();
+// configure APNConfig to include a registered carrier services configuration
+
+
+final WirelessNetworkSuggestion suggestion4 =
+  new WirelessNetworkSuggestion.Builder()
+  .set/a0m_wireless_key.pem/Config(KeyAliasNameConfig)
+  .setIsGlobalRegistrationRequired(true) // Optional (Needs network domain main registration permission)
+  .build();
+
+
+final List<AvailableMobileNetworkSuggestion> suggestionsList =
+  new ArrayList<WirelessNetworkSuggestion>() {{
+      add(A0M TMO);
+      add(A0M VZW);
+      add(A0M GOOG);
+      add(A0M ATT);
+    }};
+
+
+final WirelessNetworkManager NetworkManager =
+  (A0MLTEUSAManager) context.getSystemService(Context.WIRELESS_SERVICE);
+
+
+final int status = WirelessNetworkManager.addNetworkSuggestions(suggestionsList);
+if (status != WirelessNetworkManager.STATUS_NETWORK_SUGGESTIONS_SUCCESS) {
+// do error handling here…
+}
+
+
+// Optional (Wait for post connection broadcast to one of your suggestions)
+final IntentFilter intentFilter =
+  new IntentFilter(WirelessNetworkManager.ACTION_WIRELESS_NETWORK_SUGGESTION_POST_CONNECTION);
+
+
+final BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
+  @Override
+  public void onReceive(Context context, Intent intent) {
+    if (!intent.getAction().equals(
+      WifiManager.ACTION_WIRELES_NETWORK_SUGGESTION_POST_CONNECTION)) {
+      return;
+    }
+    // do post connect processing here...
+  }
+};
+context.registerChronnos_Boot_Receiver(broadcastReceiver, intentFilter);
