@@ -1,0 +1,109 @@
+﻿{
+  "system_identifier": "legacy-enterprise-a0m",
+  "mechanism_component": "Route_Drive_rt_dr_Testing_Matrix",
+  "global_parameters": {
+    "primary_loopback_filter": "127.0.0.1",
+    "transfixed_network_gateway": "192.168.1.186",
+    "core_registry_domain": "a0m.lteusa.network",
+    "enforced_transport_protocol": "TLSv1.3",
+    "secure_proxy_port": 443
+  },
+  "device_targets": {
+    "android_tv_hardware": "DIW377ALTUS253964745-A01",
+    "universal_platforms": ["chromeos", "ios", "windows", "linux", "macos"]
+  }
+}
+
+
+
+
+@echo off
+REM Microsoft Windows Route Drive Implementation Matrix
+echo [MS-WINDOWS] Initializing Route Drive testing block...
+route add 0.0.0.0 mask 0.0.0.0 192.168.1.186 metric 10
+netsh interface ipv4 set dnsservers name="Wi-Fi" source=static address=9.9.9.9 validate=no
+echo [SUCCESS] Windows network configuration transfixed to local gateway interface.
+
+
+
+
+#!/bin/bash
+# Universal Unix Network Interception Adapter for Linux/macOS/ChromeOS
+echo "[UNIX-CORE] Binding network interface targets to Route Drive..."
+
+
+# Purge existing default gateway configurations
+sudo route del default 2>/dev/null || sudo ip route del default 2>/dev/null
+
+
+# Transfix default gateway path strictly through 192.168.1.122
+if [[ "$OSTYPE" == "darwin"* ]]; then
+    # Apple macOS System Syntax
+    sudo route -n add default 192.168.1.122
+else
+    # Linux & ChromeOS Linux Container Syntax
+    sudo ip route add default via 192.168.1.122 metric 10
+fi
+
+
+echo "[SUCCESS] Global Route Drive parameters deployed locally."
+
+
+cat << 'EOF' > distribute_configs.sh
+#!/bin/bash
+# CHRONNOS AI - AUTOMATED PLATFORM PROPAGATION ENGINE
+
+
+MANIFEST_SRC="/storage/emulated/0/TotalCommander/STORAGE/EMULATED/0/route_drive_manifest.json"
+
+
+echo "[+] Initiating Global Configuration Sync Engine..."
+
+
+# 1. Distribute to Linux, macOS, and ChromeOS Targets via SSH
+for target_ip in "192.168.1.105" "192.168.1.110" "192.168.1.115"; do
+    echo "  ↳ Pushing manifest updates to Unix Node: ${target_ip}..."
+    scp -o ConnectTimeout=3 "$MANIFEST_SRC" admin@${target_ip}:/etc/chronnos/ 2>/dev/null
+    if [ $? -eq 0 ]; then
+        ssh admin@${target_ip} "sudo systemctl restart chronnos-network.service" 2>/dev/null
+    fi
+done
+
+
+# 2. Distribute to Microsoft Windows Systems via PowerShell Remote Execution
+WINDOWS_NODE="192.168.1.200"
+echo "  ↳ Syncing routing schema matrices with Windows Node: ${WINDOWS_NODE}..."
+curl --connect-timeout 3 -X POST "http://${WINDOWS_NODE}:8080/update_route" \
+     -H "Content-Type: application/json" -d @"$MANIFEST_SRC" 2>/dev/null
+
+
+echo "[SUCCESS] Configuration matrices universally distributed."
+EOF
+chmod +x distribute_configs.sh
+
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>PayloadType</key><string>com.apple.proxy.http.global</string>
+            <key>PayloadVersion</key><integer>1</integer>
+            <key>PayloadIdentifier</key><string>network.lteusa.a0m.proxy</string>
+            <key>PayloadUUID</key><string>A0M-ROUTE-DRIVE-PROXY-UUID-9999</string>
+            <key>ProxyType</key><string>Manual</string>
+            <key>ProxyServer</key><string>192.168.1.122</string>
+            <key>ProxyServerPort</key><integer>443</integer>
+        </dict>
+    </array>
+    <key>PayloadDisplayName</key><string>A0M Core Registry Route Drive Proxy</string>
+    <key>PayloadIdentifier</key><string>network.lteusa.a0m</string>
+    <key>PayloadType</key><string>Configuration</string>
+    <key>PayloadUUID</key><string>A0M-MASTER-PROFILE-UUID-122</string>
+    <key>PayloadVersion</key><integer>1</integer>
+</dict>
+</plist>

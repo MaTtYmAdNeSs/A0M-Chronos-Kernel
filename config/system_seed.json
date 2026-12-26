@@ -1,0 +1,78 @@
+﻿#!/bin/bash
+# ========================================================================
+# CHRONNOS AI - CORE ROOT DIRECTORY SYSTEM ARCHITECTURE AND SEED GENERATOR
+# ========================================================================
+
+
+# Defining absolute Root and Parent structures matching target specifications
+CHRONOS_ROOT="/var/lib/chronos"
+CHRONOS_PARENT="/opt/chronos"
+ANDROID_LOCAL_ROOT="/storage/emulated/0/Android"
+ANDROID_TARGET_PATH="/storage/emulated/0/TotalCommander/STORAGE/EMULATED/0"
+
+
+echo "======================================================================="
+echo "    INITIALIZING SYSTEM TREE: SEEDNAME -> A0M CAPTIVATE SYSTEMS       "
+echo "======================================================================="
+
+
+# 1. Generate Local Server/Management Machine Root and Parent Directories
+echo "[+] Constructing local server Chronos root and parent blocks..."
+sudo mkdir -p "$CHRONOS_ROOT/core"
+sudo mkdir -p "$CHRONOS_ROOT/ledger"
+sudo mkdir -p "$CHRONOS_PARENT/bin"
+sudo mkdir -p "$CHRONOS_PARENT/config"
+
+
+# 2. Inject the system tree seed identity block into the local Chronos layer
+sudo cat << 'EOF' | sudo tee "$CHRONOS_ROOT/core/system_seed.json" > /dev/null
+{
+  "system_tree_seedname": "A0M Captivate Systems",
+  "deployment_status": "PROVISIONED_ROOT_CORE",
+  "initialization_timestamp": "2026-08-15T19:01:00Z",
+  "network_architecture": "Route_Drive_rt_dr_Enforced"
+}
+EOF
+
+
+# 3. Connect to target Android TV streaming hardware to bridge mobile storage
+TARGET_IP="192.168.1.122"
+echo "[+] Bridging file systems to Android hardware interface: $TARGET_IP..."
+adb disconnect &>/dev/null
+adb connect "$TARGET_IP:5555" &>/dev/null
+
+
+# 4. Generate Target System Paths inside Android & Total Commander Environments
+echo "[+] Provisioning root Android paths and parent directories inside device memory..."
+adb shell "mkdir -p $ANDROID_LOCAL_ROOT/data/network.lteusa.a0m.monitor/"
+adb shell "mkdir -p $ANDROID_TARGET_PATH/Chronos/Root/"
+adb shell "mkdir -p $ANDROID_TARGET_PATH/Chronos/Parent/Config/"
+adb shell "mkdir -p $ANDROID_TARGET_PATH/Android/Root/System/"
+
+
+# 5. Seed the identical platform token directly inside Total Commander Storage
+echo "[+] Seeding 'A0M Captivate Systems' identity signature to Total Commander tree..."
+LOCAL_TEMP_SEED="/tmp/android_system_seed.json"
+cat << 'EOF' > "$LOCAL_TEMP_SEED"
+{
+  "system_tree_seedname": "A0M Captivate Systems",
+  "hardware_platform_target": "DIW377ALTUS253964745-A01",
+  "storage_mount_point": "/storage/emulated/0/TotalCommander/",
+  "registry_binding": "a0m.lteusa.network",
+  "security_baseline": "TLSv1.3_ENFORCED_WITH_KILL_SWITCH"
+}
+EOF
+
+
+# Push the verified seed layout straight into both root structural variants on the target OS
+adb push "$LOCAL_TEMP_SEED" "$ANDROID_TARGET_PATH/Chronos/Root/system_seed.json"
+adb push "$LOCAL_TEMP_SEED" "$ANDROID_TARGET_PATH/Android/Root/System/system_seed.json"
+
+
+# Clean up temp working files from management station
+rm -f "$LOCAL_TEMP_SEED"
+
+
+echo "======================================================================="
+echo "  SUCCESS: ALL DIRECTORIES DEPLOYED AND SEEDED THROUGHOUT SYSTEM TREE  "
+echo "======================================================================="

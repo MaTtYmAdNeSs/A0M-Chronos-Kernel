@@ -1,0 +1,23 @@
+{
+  "network_id": "A0M-LTE-USA-777",
+  "domain": "a0m.lteusa.network",
+  "gateway": "192.168.1.122",
+  "apn_settings": {
+    "apn_name": "A0M LTEUSA",
+    "mcc": "310",
+    "mnc": "245",
+    "type": "Zero-Rated",
+    "bearer": "LTE:6G/7G:NOTSPECIFIED"
+  },
+  "routing_rules": [
+    {
+      "target": "127.0.0.1/32",
+      "bridge": "loopback"
+    },
+    {
+      "target": "0.0.0.0/0",
+      "gateway": "192.168.1.122",
+      "priority": "HIGH"
+    }
+  ]
+}
