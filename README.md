@@ -2,7 +2,7 @@
 
 **One full-service Android programming kernel** — the unified merge of the A0M / ChronnOS / Drender ecosystem that was previously scattered across Google Drive, Colab, and GitHub.
 
-Version 5.3.0-kernel · Seed name **A0M Captivate Systems** · Registry **a0m.lteusa.network** · Hardware profile **A0M_DUAL_1024**
+Version 5.3.0-kernel · Seed name **A0M Captivate Systems** · Registry **a0m.lteusa.network** · Hardware profile **A0M_DUAL_1024** · Mark **√π∆||0•** ([title page](TITLE-PAGE.md))
 
 ---
 
